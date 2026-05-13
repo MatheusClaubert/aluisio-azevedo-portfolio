@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f2f4d;
+  --color-navy-dark: #081c30;
+  --color-gold: #c99a2e;
+  --color-gold-light: #f3d692;
+  --color-light: #fcfaf6;
+  --color-dark: #18212b;
+  --color-sand: #efe6d7;
+  --color-paper: #fffdf9;
+
+  --font-sans: "Aptos", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Georgia, serif;
+}
+
+:root {
+  --background: #fcfaf6;
+  --foreground: #18212b;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(201, 154, 46, 0.08), transparent 28%),
+    linear-gradient(180deg, #fffdf9 0%, #f7f2e8 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.page-shell {
+  position: relative;
+}
+
+.page-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
+    linear-gradient(90deg, rgba(15, 47, 77, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(15, 47, 77, 0.03) 1px, transparent 1px);
+  background-size:
+    auto,
+    24px 24px,
+    24px 24px;
+}
+
+.paper-panel {
+  background: rgba(255, 253, 249, 0.84);
+  backdrop-filter: blur(16px);
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::selection {
+  background: rgba(201, 154, 46, 0.28);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .page-shell::before,
+  .no-print,
+  header,
+  footer,
+  button {
+    display: none !important;
+  }
+
+  .paper-panel {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #d6d6d6 !important;
+  }
+
+  .print-media-card {
+    break-inside: avoid;
+  }
+
+  .print-media-frame {
+    aspect-ratio: 4 / 3 !important;
+    max-height: 9rem !important;
+    overflow: hidden !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .page-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  .p-5 {
+    padding: 0.8rem !important;
+  }
+
+  .p-6,
+  .p-7,
+  .p-8,
+  .p-10 {
+    padding: 1rem !important;
+  }
+
+  .gap-5,
+  .gap-6,
+  .gap-8,
+  .gap-10 {
+    gap: 0.8rem !important;
+  }
+
+  section {
+    padding-top: 0.8rem !important;
+    padding-bottom: 0.8rem !important;
+  }
+}
